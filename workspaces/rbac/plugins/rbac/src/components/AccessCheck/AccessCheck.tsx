@@ -19,14 +19,7 @@ import { useAsync } from 'react-use';
 import { Progress, WarningPanel } from '@backstage/core-components';
 import { useApi } from '@backstage/frontend-plugin-api';
 import { AuthorizeResult } from '@backstage/plugin-permission-common';
-import {
-  Focusable,
-  type Key,
-  Link,
-  SearchField,
-  Select,
-  Text,
-} from '@backstage/ui';
+import { Flex, type Key, Link, SearchField, Select, Text } from '@backstage/ui';
 
 import {
   AccessCheckDecision,
@@ -261,71 +254,63 @@ export const AccessCheck = () => {
               <Text as="p">{t('accessCheck.noMatches')}</Text>
             </div>
           ) : (
-            <Focusable>
-              <div
-                className={styles.scroll}
-                // the table can scroll and may hold no focusable content, so
-                // the region itself must be reachable by keyboard
-                role="region"
-                aria-label={t('accessCheck.permissionsTitle')}
-              >
-                <table className={styles.table}>
-                  <thead>
-                    <tr>
-                      <th>{t('accessCheck.plugin')}</th>
-                      <th>{t('accessCheck.permission')}</th>
-                      <th>{t('accessCheck.action')}</th>
-                      <th>{t('accessCheck.access')}</th>
-                      <th>{t('accessCheck.source')}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredDecisions.map(decision => {
-                      const sources = decisionSources(decision);
-                      return (
-                        <tr
-                          key={`${decision.pluginId}:${decision.permission}:${decision.action}`}
-                        >
-                          <td>{decision.pluginId}</td>
-                          <td>{decision.permission}</td>
-                          <td>{decision.action}</td>
-                          <td>
-                            <span className={styles.decisionCell}>
-                              <MatrixDecisionCell
-                                cell={toCell(decision)}
-                                labels={decisionLabels}
-                                conditionalRulesLabel={t(
-                                  'permissionsMatrix.conditionalRules',
-                                )}
-                              />
-                              <Text as="span" variant="body-small">
-                                {decisionLabels[toDecision(decision.result)]}
+            <div className={styles.scroll}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>{t('accessCheck.plugin')}</th>
+                    <th>{t('accessCheck.permission')}</th>
+                    <th>{t('accessCheck.action')}</th>
+                    <th>{t('accessCheck.access')}</th>
+                    <th>{t('accessCheck.source')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredDecisions.map(decision => {
+                    const sources = decisionSources(decision);
+                    return (
+                      <tr
+                        key={`${decision.pluginId}:${decision.permission}:${decision.action}`}
+                      >
+                        <td>{decision.pluginId}</td>
+                        <td>{decision.permission}</td>
+                        <td>{decision.action}</td>
+                        <td>
+                          <Flex align="center" gap="1">
+                            <MatrixDecisionCell
+                              cell={toCell(decision)}
+                              labels={decisionLabels}
+                              conditionalRulesLabel={t(
+                                'permissionsMatrix.conditionalRules',
+                              )}
+                            />
+                            <Text as="span" variant="body-small">
+                              {decisionLabels[toDecision(decision.result)]}
+                            </Text>
+                          </Flex>
+                        </td>
+                        <td>
+                          {sources.length === 0 ? (
+                            <Text as="span" color="secondary">
+                              {check.isSuperUser
+                                ? t('accessCheck.superUserSource')
+                                : t('accessCheck.noMatchingPolicy')}
+                            </Text>
+                          ) : (
+                            sources.map((subject, index) => (
+                              <Text as="span" key={subject}>
+                                {index > 0 && ', '}
+                                <SourceRef subject={subject} />
                               </Text>
-                            </span>
-                          </td>
-                          <td>
-                            {sources.length === 0 ? (
-                              <Text as="span" color="secondary">
-                                {check.isSuperUser
-                                  ? t('accessCheck.superUserSource')
-                                  : t('accessCheck.noMatchingPolicy')}
-                              </Text>
-                            ) : (
-                              sources.map((subject, index) => (
-                                <Text as="span" key={subject}>
-                                  {index > 0 && ', '}
-                                  <SourceRef subject={subject} />
-                                </Text>
-                              ))
-                            )}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-            </Focusable>
+                            ))
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           )}
         </>
       )}

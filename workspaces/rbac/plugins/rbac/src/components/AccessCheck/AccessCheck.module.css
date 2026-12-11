@@ -62,12 +62,6 @@
   z-index: 1;
 }
 
-.decisionCell {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--bui-space-1);
-}
-
 .empty {
   display: flex;
   justify-content: center;

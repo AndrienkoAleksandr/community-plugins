@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import { FocusEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
 import { type Key, Tab, TabList, TabPanel, Tabs } from '@backstage/ui';
@@ -41,6 +42,20 @@ export const RbacPageContent = () => {
       ? viewParam
       : ROLES_VIEW;
 
+  // Material-UI components (e.g. Select in TablePagination) mutate synthetic blur
+  // events by replacing event.target with { value, name }, which is not a DOM Node.
+  // When such an event bubbles up to @backstage/ui Tabs (React Aria useFocusWithin),
+  // React Aria calls node.contains(event.target), causing TypeError: parameter 1 is not of type 'Node'.
+  // Stopping propagation of non-Node blur events in the bubble phase prevents this crash.
+  const handleBlur = (e: FocusEvent) => {
+    if (
+      (e.target && !(e.target instanceof Node)) ||
+      (e.relatedTarget && !(e.relatedTarget instanceof Node))
+    ) {
+      e.stopPropagation();
+    }
+  };
+
   const handleSelectionChange = (key: Key) => {
     setSearchParams(
       params => {
@@ -65,13 +80,19 @@ export const RbacPageContent = () => {
         <Tab id={ACCESS_CHECK_VIEW}>{t('accessCheck.tab')}</Tab>
       </TabList>
       <TabPanel id={ROLES_VIEW}>
-        <RolesList />
+        <div onBlur={handleBlur}>
+          <RolesList />
+        </div>
       </TabPanel>
       <TabPanel id={PERMISSIONS_VIEW}>
-        <PermissionsMatrix />
+        <div onBlur={handleBlur}>
+          <PermissionsMatrix />
+        </div>
       </TabPanel>
       <TabPanel id={ACCESS_CHECK_VIEW}>
-        <AccessCheck />
+        <div onBlur={handleBlur}>
+          <AccessCheck />
+        </div>
       </TabPanel>
     </Tabs>
   );

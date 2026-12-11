@@ -18,7 +18,7 @@ import { MemoryRouter, useSearchParams } from 'react-router-dom';
 import { coreApis } from '@backstage/frontend-plugin-api';
 import { mockApis, TestApiProvider } from '@backstage/test-utils';
 
-import { render, screen } from '@testing-library/react';
+import { createEvent, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { RbacPageContent } from './RbacPageContent';
@@ -88,5 +88,16 @@ describe('RbacPageContent', () => {
       'aria-selected',
       'true',
     );
+  });
+
+  it('stops propagation of blur events with non-Node targets to prevent React Aria useFocusWithin crashes', () => {
+    renderContent('/rbac');
+
+    const content = screen.getByText('roles-list-content');
+    const event = createEvent.blur(content);
+    Object.defineProperty(event, 'target', {
+      value: { value: 20, name: 'rowsPerPage' },
+    });
+    expect(() => fireEvent(content, event)).not.toThrow();
   });
 });
