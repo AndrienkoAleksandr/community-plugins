@@ -13,13 +13,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import { Content, Header, Page, Progress } from '@backstage/core-components';
+import { ErrorPage, Progress } from '@backstage/core-components';
+import { useApi } from '@backstage/frontend-plugin-api';
+import { Container, Header } from '@backstage/ui';
 
 import { RbacPageContent } from './RbacPageContent';
-import { useApi } from '@backstage/frontend-plugin-api';
 import { rbacApiRef } from '../api/RBACBackendClient';
 import { useAsync } from 'react-use';
-import { ErrorPage } from '@backstage/core-components';
 import { DeleteDialogContextProvider } from './DeleteDialogContext';
 import { useTranslation } from '../hooks/useTranslation';
 
@@ -33,14 +33,14 @@ export const RbacPage = ({ useHeader = true }: { useHeader?: boolean }) => {
 
   if (!isUserLoading) {
     return result?.status === 'Authorized' ? (
-      <Page themeId="tool">
+      <>
         {useHeader && <Header title={t('page.title')} />}
-        <Content>
+        <Container>
           <DeleteDialogContextProvider>
             <RbacPageContent />
           </DeleteDialogContextProvider>
-        </Content>
-      </Page>
+        </Container>
+      </>
     ) : (
       <ErrorPage status="403" statusMessage={t('errors.notAllowed')} />
     );

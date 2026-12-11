@@ -79,7 +79,7 @@ describe('DeleteRoleDialog', () => {
     if (!input) {
       throw new Error('Input not found');
     }
-    user.type(input, 'Test Role');
+    await user.type(input, 'Test Role');
 
     const deleteButton = screen.getByRole('button', { name: /Delete/i });
     await waitFor(() => {

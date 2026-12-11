@@ -101,7 +101,9 @@ export type RBACAPI = {
 };
 
 // @public (undocumented)
-export const rbacApiRef: ApiRef<RBACAPI>;
+export const rbacApiRef: ApiRef<RBACAPI, 'plugin.rbac.service'> & {
+  readonly $$type: '@backstage/ApiRef';
+};
 
 export { RbacIcon };
 

@@ -16,7 +16,6 @@
 import { useParams } from 'react-router-dom';
 
 import {
-  Content,
   ErrorPage,
   Progress,
   useQueryParamState,
@@ -88,25 +87,23 @@ export const EditRolePage = ({
 
   return (
     <RolePageLayout headerVariant={headerVariant} title={t('page.editRole')}>
-      <Content>
-        <RoleForm
-          initialValues={initialValues}
-          titles={{
-            formTitle: t('roleForm.titles.editRole'),
-            nameAndDescriptionTitle: t('roleForm.titles.nameAndDescription'),
-            usersAndGroupsTitle: t('roleForm.titles.usersAndGroups'),
-            permissionPoliciesTitle: t('roleForm.titles.permissionPolicies'),
-          }}
-          roleName={roleName ? `${roleKind}:${roleNamespace}/${roleName}` : ''}
-          step={Number(queryParamState)}
-          membersData={{
-            members,
-            loading: loadingMembers,
-            error: membersError,
-          }}
-          submitLabel={t('roleForm.steps.save')}
-        />
-      </Content>
+      <RoleForm
+        initialValues={initialValues}
+        titles={{
+          formTitle: t('roleForm.titles.editRole'),
+          nameAndDescriptionTitle: t('roleForm.titles.nameAndDescription'),
+          usersAndGroupsTitle: t('roleForm.titles.usersAndGroups'),
+          permissionPoliciesTitle: t('roleForm.titles.permissionPolicies'),
+        }}
+        roleName={roleName ? `${roleKind}:${roleNamespace}/${roleName}` : ''}
+        step={Number(queryParamState)}
+        membersData={{
+          members,
+          loading: loadingMembers,
+          error: membersError,
+        }}
+        submitLabel={t('roleForm.steps.save')}
+      />
     </RolePageLayout>
   );
 };

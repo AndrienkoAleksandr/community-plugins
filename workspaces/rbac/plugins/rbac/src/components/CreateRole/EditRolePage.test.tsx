@@ -65,21 +65,6 @@ jest.mock('@backstage/core-components', () => ({
   useQueryParamState: () => ['roleName', jest.fn()],
   Progress: () => <div>MockedProgressComponent</div>,
   ErrorPage: () => <div>MockedErrorPageComponent</div>,
-  Page: jest.fn().mockImplementation(({ children }) => (
-    <div data-testid="mockPage">
-      Edit Role Page
-      {children}
-    </div>
-  )),
-  Header: jest.fn().mockImplementation(({ title, type, children }) => (
-    <div>
-      {`${title} ${type}`}
-      {children}
-    </div>
-  )),
-  Content: jest
-    .fn()
-    .mockImplementation(({ children }) => <div>{children}</div>),
 }));
 
 const useParamsMock = useParams as jest.MockedFunction<typeof useParams>;
@@ -126,7 +111,9 @@ describe('EditRolePage', () => {
       canReadUsersAndGroups: true,
     });
     render(<EditRolePage />);
-    expect(screen.getByText('Edit Role Page')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Edit role' }),
+    ).toBeInTheDocument();
     expect(screen.queryByText('RoleForm')).toBeInTheDocument();
   });
 

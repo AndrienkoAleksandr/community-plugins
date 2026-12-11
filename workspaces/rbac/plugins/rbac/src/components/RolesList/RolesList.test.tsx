@@ -271,9 +271,7 @@ describe('RolesList', () => {
     });
     const { getByTestId } = await renderInTestApp(<RolesList />);
 
-    expect(getByTestId('create-role').getAttribute('aria-disabled')).toEqual(
-      'false',
-    );
+    expect(getByTestId('create-role').getAttribute('aria-disabled')).toBeNull();
   });
 
   it('should show warning alert if user is not authorized to create roles', async () => {

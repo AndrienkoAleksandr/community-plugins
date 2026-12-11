@@ -15,8 +15,7 @@
  */
 import { ReactNode } from 'react';
 
-import { Header as LegacyHeader, Page } from '@backstage/core-components';
-import { Header } from '@backstage/ui';
+import { Container, Header, PluginHeader } from '@backstage/ui';
 
 export type HeaderVariant = 'legacy' | 'bui';
 
@@ -29,19 +28,20 @@ export const RolePageLayout = ({
   title: string;
   children: ReactNode;
 }) => {
-  if (headerVariant === 'bui') {
-    return (
-      <>
-        <Header title={title} />
-        {children}
-      </>
-    );
-  }
-
   return (
-    <Page themeId="tool">
-      <LegacyHeader title={title} type="RBAC" typeLink=".." />
-      {children}
-    </Page>
+    <>
+      {headerVariant === 'bui' ? (
+        <Header title={title} />
+      ) : (
+        <PluginHeader
+          title={title}
+          breadcrumbs={[
+            { label: 'RBAC', href: '..' },
+            { label: title, href: '' },
+          ]}
+        />
+      )}
+      <Container>{children}</Container>
+    </>
   );
 };

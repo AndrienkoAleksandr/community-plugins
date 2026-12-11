@@ -15,7 +15,7 @@
  */
 import { useParams } from 'react-router-dom';
 
-import { TabbedLayout } from '@backstage/core-components';
+import { Tab, TabList, TabPanel, Tabs } from '@backstage/ui';
 
 import Grid from '@mui/material/Grid';
 
@@ -57,8 +57,11 @@ export const RoleOverviewPage = ({
         headerVariant={headerVariant}
         title={`${roleKind}:${roleNamespace}/${roleName}`}
       >
-        <TabbedLayout>
-          <TabbedLayout.Route path="" title={t('common.overview')}>
+        <Tabs>
+          <TabList aria-label={t('common.overview')}>
+            <Tab id="overview">{t('common.overview')}</Tab>
+          </TabList>
+          <TabPanel id="overview">
             <Grid container direction="row" spacing={2}>
               <Grid item lg={12} xs={12}>
                 <AboutCard
@@ -79,8 +82,8 @@ export const RoleOverviewPage = ({
                 />
               </Grid>
             </Grid>
-          </TabbedLayout.Route>
-        </TabbedLayout>
+          </TabPanel>
+        </Tabs>
       </RolePageLayout>
     </RequirePermission>
   );

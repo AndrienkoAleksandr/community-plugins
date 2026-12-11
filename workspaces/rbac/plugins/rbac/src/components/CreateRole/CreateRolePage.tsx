@@ -15,7 +15,7 @@
  */
 import { useAsync } from 'react-use';
 
-import { Content, ErrorPage, Progress } from '@backstage/core-components';
+import { ErrorPage, Progress } from '@backstage/core-components';
 import { useApi } from '@backstage/frontend-plugin-api';
 
 import { rbacApiRef } from '../../api/RBACBackendClient';
@@ -62,25 +62,23 @@ export const CreateRolePage = ({
 
   return canReadUsersAndGroups ? (
     <RolePageLayout headerVariant={headerVariant} title={t('page.createRole')}>
-      <Content>
-        <RoleForm
-          initialValues={initialValues}
-          titles={{
-            formTitle: t('roleForm.titles.createRole'),
-            nameAndDescriptionTitle: t('roleForm.titles.nameAndDescription'),
-            usersAndGroupsTitle: t('roleForm.titles.usersAndGroups'),
-            permissionPoliciesTitle: t('roleForm.titles.permissionPolicies'),
-          }}
-          membersData={{
-            members: [] as MemberEntity[],
-            loading: false,
-            error: (membersError as unknown as Error) || {
-              name: (members as unknown as Response)?.status,
-              message: (members as unknown as Response)?.statusText,
-            },
-          }}
-        />
-      </Content>
+      <RoleForm
+        initialValues={initialValues}
+        titles={{
+          formTitle: t('roleForm.titles.createRole'),
+          nameAndDescriptionTitle: t('roleForm.titles.nameAndDescription'),
+          usersAndGroupsTitle: t('roleForm.titles.usersAndGroups'),
+          permissionPoliciesTitle: t('roleForm.titles.permissionPolicies'),
+        }}
+        membersData={{
+          members: [] as MemberEntity[],
+          loading: false,
+          error: (membersError as unknown as Error) || {
+            name: (members as unknown as Response)?.status,
+            message: (members as unknown as Response)?.statusText,
+          },
+        }}
+      />
     </RolePageLayout>
   ) : (
     <ErrorPage statusMessage={t('errors.unauthorized')} />
